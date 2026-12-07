@@ -1,5 +1,6 @@
 CREATE TABLE IF NOT EXISTS devices (
   device_id TEXT PRIMARY KEY,
+  device_secret_hash TEXT NOT NULL,
   created_at INTEGER NOT NULL,
   last_seen_at INTEGER NOT NULL,
   disabled INTEGER NOT NULL DEFAULT 0,
