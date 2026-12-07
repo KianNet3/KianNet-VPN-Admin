@@ -128,7 +128,7 @@ if(!Number.isInteger(p.freeQuotaFirstSessionMinutes)||p.freeQuotaFirstSessionMin
 if(!Number.isInteger(p.freeConfigRefreshMinutes)||p.freeConfigRefreshMinutes<5||p.freeConfigRefreshMinutes>360)throw new Error("بازه دریافت کانفیگ باید بین ۵ تا ۳۶۰ دقیقه باشد.");
 if(!Number.isInteger(p.adDurationSeconds)||p.adDurationSeconds<1||p.adDurationSeconds>60)throw new Error("مدت تبلیغ باید بین ۱ تا ۶۰ ثانیه باشد.");
 if(p.adImageUrl&&!/^https:\/\/\S+$/i.test(p.adImageUrl))throw new Error("لینک تصویر تبلیغ باید با https شروع شود.");
-if(p.targetVersionName!=="2.4.5"||p.targetVersionCode!==765)throw new Error("شناسه نسخه هدف معتبر نیست؛ ذخیره متوقف شد.");
+if(p.targetVersionName!=="2.4.5"||p.targetVersionCode!==766)throw new Error("شناسه نسخه هدف معتبر نیست؛ ذخیره متوقف شد.");
 p.updatedAt=new Date().toISOString();
 if(p.announcementEnabled)p.announcementUpdatedAt=p.updatedAt;
 return p;
@@ -147,7 +147,7 @@ el("quotaPreview").textContent=(f<t&&f>0?"اتصال دوم: "+(t-f)+" دقیق�
 async function load(){
 status("saveStatus","در حال دریافت تنظیمات نسخه ۲.۴.۵...");
 var x=await requestFile();
-if(x.data.targetVersionName!=="2.4.5"||x.data.targetVersionCode!==765)throw new Error("این فایل متعلق به نسخه هدف پنل نیست؛ اتصال متوقف شد.");
+if(x.data.targetVersionName!=="2.4.5"||x.data.targetVersionCode!==766)throw new Error("این فایل متعلق به نسخه هدف پنل نیست؛ اتصال متوقف شد.");
 sha=x.sha;fill(x.data);status("saveStatus","تنظیمات نسخه ۲.۴.۵ دریافت شد.","good");
 }
 el("connect").onclick=async function(){
