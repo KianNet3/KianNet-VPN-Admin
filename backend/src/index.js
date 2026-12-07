@@ -91,6 +91,13 @@ export default {
         return json({ ok: true, quota: snapshot(device, env) }, 200, headers);
       }
       if (url.pathname === "/v1/start") {
+        if (device.session_id && now - Number(device.last_heartbeat_at || now) > 45) {
+          const staleCharge = Math.max(0, Math.min(30, now - Number(device.last_heartbeat_at || now)));
+          await env.DB.prepare(
+            "UPDATE devices SET used_seconds = MIN(used_seconds + ?, ?), session_id = NULL, session_started_at = NULL, last_heartbeat_at = NULL WHERE device_id = ? AND session_id = ?"
+          ).bind(staleCharge, limits(env).total, body.deviceId, device.session_id).run();
+          device = await getDevice(env, body.deviceId);
+        }
         if (device.session_id) return json({ error: "session_already_active", quota: snapshot(device, env) }, 409, headers);
         const { total, first } = limits(env);
         if (device.used_seconds >= total) return json({ error: "quota_exhausted", quota: snapshot(device, env) }, 429, headers);
