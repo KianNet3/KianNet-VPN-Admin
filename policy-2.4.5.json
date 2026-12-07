@@ -1,10 +1,10 @@
 {
   "targetVersionName": "2.4.5",
-  "targetVersionCode": 765,
+  "targetVersionCode": 766,
   "enabled": true,
   "maintenance": false,
   "blocked": false,
-  "minVersionCode": 765,
+  "minVersionCode": 766,
   "latestVersionName": "2.4.5",
   "updateUrl": "",
   "message": "در حال حاضر سرویس فعال است.",
