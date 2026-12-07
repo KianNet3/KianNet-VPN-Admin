@@ -14,5 +14,8 @@
   "announcementTitle": "",
   "announcementText": "",
   "announcementUpdatedAt": "",
-  "updatedAt": "2026-12-07T17:59:07.398Z"
+  "updatedAt": "2026-12-07T17:59:07.398Z",
+  "freeQuotaEnabled": true,
+  "freeQuotaTotalMinutes": 70,
+  "freeQuotaFirstSessionMinutes": 40
 }
