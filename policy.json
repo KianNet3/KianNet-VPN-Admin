@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "maintenance": false,
+  "blocked": false,
+  "minVersionCode": 20404,
+  "latestVersionName": "2.4.5",
+  "updateUrl": "",
+  "message": "در حال حاضر سرویس فعال است.",
+  "adEnabled": false,
+  "adText": "",
+  "adImageUrl": "",
+  "adDurationSeconds": 8,
+  "announcementEnabled": false,
+  "announcementTitle": "",
+  "announcementText": "",
+  "announcementUpdatedAt": "",
+  "updatedAt": "2026-12-07T17:59:07.398Z"
+}
