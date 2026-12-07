@@ -13,6 +13,19 @@ function dayKey(env) {
   return p.year + "-" + p.month + "-" + p.day;
 }
 function validId(id) { return typeof id === "string" && /^KN-[A-F0-9]{4}-[A-F0-9]{4}-[A-F0-9]{8}$/.test(id); }
+function validSecret(secret) { return typeof secret === "string" && /^[A-Fa-f0-9]{64}$/.test(secret); }
+async function secretHash(secret) {
+  const bytes = new TextEncoder().encode(secret.toLowerCase());
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+}
+async function sameSecret(expectedHash, suppliedSecret) {
+  if (!expectedHash || !validSecret(suppliedSecret)) return false;
+  const actual = await secretHash(suppliedSecret);
+  let diff = 0;
+  for (let i = 0; i < 64; i++) diff |= actual.charCodeAt(i) ^ String(expectedHash).charCodeAt(i);
+  return diff === 0;
+}
 function cors(request, env) {
   const origin = request.headers.get("Origin") || "";
   const allowed = [env.APP_ORIGIN, "https://kiannet3.github.io"].filter(Boolean);
@@ -74,15 +87,16 @@ export default {
     if (url.pathname.startsWith("/v1/")) {
       if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405, headers);
       const body = await readBody(request);
-      if (!body || !validId(body.deviceId)) return json({ error: "invalid_device_id" }, 400, headers);
+      if (!body || !validId(body.deviceId) || !validSecret(body.deviceSecret)) return json({ error: "invalid_device_credentials" }, 400, headers);
       let device = await getDevice(env, body.deviceId);
       if (!device && url.pathname === "/v1/register") {
         await env.DB.prepare(
-          "INSERT OR IGNORE INTO devices (device_id, created_at, last_seen_at, day_key, used_seconds) VALUES (?, ?, ?, ?, 0)"
-        ).bind(body.deviceId, now, now, dayKey(env)).run();
+          "INSERT OR IGNORE INTO devices (device_id, device_secret_hash, created_at, last_seen_at, day_key, used_seconds) VALUES (?, ?, ?, ?, ?, 0)"
+        ).bind(body.deviceId, await secretHash(body.deviceSecret), now, now, dayKey(env)).run();
         device = await getDevice(env, body.deviceId);
       }
       if (!device) return json({ error: "device_not_registered" }, 404, headers);
+      if (!(await sameSecret(device.device_secret_hash, body.deviceSecret))) return json({ error: "device_auth_failed" }, 403, headers);
       device = await touchDay(env, device, now);
       if (device.disabled) return json({ error: "device_blocked" }, 403, headers);
       await env.DB.prepare("UPDATE devices SET last_seen_at = ? WHERE device_id = ?").bind(now, body.deviceId).run();
