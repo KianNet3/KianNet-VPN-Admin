@@ -7,7 +7,7 @@
   "minVersionCode": 766,
   "latestVersionName": "2.4.5",
   "updateUrl": "",
-  "message": "تست حالت تعمیر",
+  "message": "",
   "freeQuotaEnabled": true,
   "freeQuotaTotalMinutes": 70,
   "freeQuotaFirstSessionMinutes": 40,
@@ -20,5 +20,5 @@
   "announcementTitle": "",
   "announcementText": "",
   "announcementUpdatedAt": "",
-  "updatedAt": "2026-12-08T17:26:05.488Z"
+  "updatedAt": "2026-12-08T17:28:02.995Z"
 }
