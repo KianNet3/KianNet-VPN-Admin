@@ -71,7 +71,11 @@ button{border:0;border-radius:11px;padding:11px 17px;font:inherit;font-weight:bo
 <h2>تبلیغات</h2>
 <label class="check"><input type="checkbox" id="adEnabled"> نمایش تبلیغ فعال باشد</label>
 <label for="adText">متن تبلیغ</label><textarea id="adText"></textarea>
+<label for="adImageFile">بارگذاری مستقیم تصویر تبلیغ (PNG / JPG / WEBP)</label><input id="adImageFile" type="file" accept="image/png,image/jpeg,image/webp">
+<div class="hint">تصویر مستقیماً در مخزن پنل بارگذاری می‌شود و لینک عمومی آن خودکار در برنامه ثبت خواهد شد.</div>
 <label for="adImageUrl">لینک تصویر تبلیغ</label><input id="adImageUrl" dir="ltr" placeholder="https://...">
+<div class="actions"><button type="button" id="uploadImage" class="secondary">بارگذاری تصویر در پنل</button></div>
+<div id="imageStatus" class="status"></div>
 <label for="adDurationSeconds">مدت نمایش (ثانیه)</label><input id="adDurationSeconds" type="number" min="1" max="60">
 </div>
 <div class="card wide">
@@ -158,6 +162,28 @@ status("loginStatus","در حال بررسی توکن و فایل اختصاصی
 try{await load();el("login").classList.add("hidden");el("dashboard").classList.remove("hidden");el("token").value=""}
 catch(e){token="";status("loginStatus",e.message,"bad")}
 finally{b.disabled=false;b.textContent="اتصال به پنل"}
+};
+el("uploadImage").onclick=async function(){
+var b=el("uploadImage"),file=el("adImageFile").files[0];
+if(!file){status("imageStatus","ابتدا یک تصویر انتخاب کن.","bad");return}
+if(!["image/png","image/jpeg","image/webp"].includes(file.type)){status("imageStatus","فقط PNG، JPG و WEBP پشتیبانی می‌شود.","bad");return}
+if(file.size>5*1024*1024){status("imageStatus","حجم تصویر باید حداکثر ۵ مگابایت باشد.","bad");return}
+if(!token){status("imageStatus","اتصال پنل منقضی شده؛ دوباره وارد شو.","bad");return}
+b.disabled=true;status("imageStatus","در حال بارگذاری مستقیم تصویر...");
+try{
+var bytes=new Uint8Array(await file.arrayBuffer()),binary="";
+for(var i=0;i<bytes.length;i+=0x8000)binary+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
+var encoded=btoa(binary),ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+var path="ads/kiannet-ad-"+Date.now()+"."+ext;
+var endpoint="https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+path;
+var response=await fetch(endpoint,{method:"PUT",headers:Object.assign(headers(),{"Content-Type":"application/json"}),body:JSON.stringify({message:"Upload KianNet ad image",content:encoded,branch:BRANCH})});
+var result={};try{result=await response.json()}catch(e){}
+if(!response.ok)throw new Error(errorText(response.status,result.message||""));
+var url="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/"+path;
+el("adImageUrl").value=url+"?v="+Date.now();
+status("imageStatus","تصویر با موفقیت بارگذاری شد. حالا «ذخیره تغییرات» را هم بزن.","good");
+}catch(e){status("imageStatus",e.message,"bad")}
+finally{b.disabled=false}
 };
 el("save").onclick=async function(){
 var b=el("save");b.disabled=true;
