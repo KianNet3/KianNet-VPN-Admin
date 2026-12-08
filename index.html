@@ -151,7 +151,7 @@ preview();
 }
 function preview(){
 var t=Number(el("freeQuotaTotalMinutes").value||70),f=Number(el("freeQuotaFirstSessionMinutes").value||40);
-el("quotaPreview").textContent=(f<t&&f>0?"اتصال دوم: "+(t-f)+" دقیقه":"زمان اتصال اول باید کمتر از کل سهمیه باشد.")+" · بازنشانی روزانه ساعت ۰۰:۰۰";
+el("quotaPreview").textContent=(f<t&&f>0?"اتصال دوم: "+(t-f)+" دقیقه":"زمان اتصال اول باید کمتر از کل سهمیه باشد.")+" · بازنشانی روزانه ساعت ۰۰:۰۰ · اعمال روی سرور حداکثر تا ۱۵ ثانیه";
 }
 async function load(){
 status("saveStatus","در حال دریافت تنظیمات نسخه ۲.۴.۵...");
@@ -227,7 +227,7 @@ var next=readForm();
 var r=await fetch(api().split("?")[0],{method:"PUT",headers:Object.assign(headers(),{"Content-Type":"application/json"}),body:JSON.stringify({message:"Update KianNet VPN 2.4.5 admin policy",content:encode64(JSON.stringify(next,null,2)+"\n"),sha:sha,branch:BRANCH})});
 var j={};try{j=await r.json()}catch(e){}
 if(!r.ok)throw new Error(errorText(r.status,j.message||""));
-sha=j.content&&j.content.sha?j.content.sha:sha;fill(next);status("saveStatus","تنظیمات نسخه ۲.۴.۵ با موفقیت ذخیره شد.","good");
+sha=j.content&&j.content.sha?j.content.sha:sha;fill(next);status("saveStatus","تنظیمات ذخیره شد؛ سرور سهمیه حداکثر تا ۱۵ ثانیه دیگر آن را اعمال می‌کند.","good");
 }catch(e){status("saveStatus",e.message,"bad")}
 finally{b.disabled=false}
 };
