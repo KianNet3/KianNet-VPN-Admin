@@ -13,12 +13,12 @@
   "freeQuotaFirstSessionMinutes": 40,
   "freeConfigRefreshMinutes": 30,
   "adEnabled": true,
-  "adText": "با کیان‌نت مطمئن وصل شو",
-  "adImageUrl": "",
+  "adText": "",
+  "adImageUrl": "https://raw.githubusercontent.com/KianNet3/KianNet-VPN-Admin/main/kiannet-ad.svg",
   "adDurationSeconds": 8,
   "announcementEnabled": false,
   "announcementTitle": "",
   "announcementText": "",
   "announcementUpdatedAt": "",
-  "updatedAt": "2026-12-08T08:05:42.503Z"
+  "updatedAt": "2026-12-08T09:19:12.875Z"
 }
