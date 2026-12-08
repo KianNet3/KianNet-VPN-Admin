@@ -90,13 +90,18 @@ button{border:0;border-radius:11px;padding:11px 17px;font:inherit;font-weight:bo
 <div id="saveStatus" class="status"></div>
 </div>
 </div>
+<div class="card wide" style="margin-top:14px">
+<div class="row" style="justify-content:space-between"><div><h2>دستگاه‌ها و تایمر زنده</h2><div class="hint">آمار مستقیم از سرور سهمیه دریافت می‌شود؛ فقط پوشه رایگان KianNet.</div></div><button id="refreshDevices" class="secondary" type="button">به‌روزرسانی دستگاه‌ها</button></div>
+<div id="deviceStatus" class="status">برای دریافت آمار، پنل را متصل کن.</div>
+<div id="deviceList" style="overflow-x:auto"></div>
+</div>
 </section>
 <footer class="foot">KianNet · پنل اختصاصی نسخه ۲.۴.۵</footer>
 </main>
 <script>
 (function(){
 "use strict";
-var OWNER="KianNet3",REPO="KianNet-VPN-Admin",BRANCH="main",PATH="policy-2.4.5.json";
+var OWNER="KianNet3",REPO="KianNet-VPN-Admin",BRANCH="main",PATH="policy-2.4.5.json",API_BASE="https://kiannet-control-api-production.up.railway.app";
 var token="",sha="",policy={};
 function el(id){return document.getElementById(id)}
 function status(id,msg,kind){var n=el(id);n.textContent=msg;n.className="status "+(kind||"")}
@@ -154,12 +159,42 @@ var x=await requestFile();
 if(x.data.targetVersionName!=="2.4.5"||x.data.targetVersionCode!==766)throw new Error("این فایل متعلق به نسخه هدف پنل نیست؛ اتصال متوقف شد.");
 sha=x.sha;fill(x.data);status("saveStatus","تنظیمات نسخه ۲.۴.۵ دریافت شد.","good");
 }
+function formatMinutes(ms){var n=Math.max(0,Math.floor(Number(ms||0)/60000));return n+" دقیقه";}
+function formatDate(value){if(!value)return "—";var d=new Date(value);return isNaN(d.getTime())?"—":d.toLocaleString("fa-IR");}
+async function refreshDevices(){
+if(!token)return;
+status("deviceStatus","در حال دریافت فهرست دستگاه‌ها از سرور...");
+try{
+var r=await fetch(API_BASE+"/admin/devices",{headers:{"Authorization":"Bearer "+token,"Accept":"application/json"},cache:"no-store"});
+var data=await r.json().catch(function(){return {}});
+if(!r.ok)throw new Error(r.status===401?"توکن GitHub برای دسترسی مدیریتی تأیید نشد.":"دریافت دستگاه‌ها ناموفق بود: "+(data.error||r.status));
+var list=el("deviceList");list.textContent="";
+var devices=Array.isArray(data.devices)?data.devices:[];
+var summary=document.createElement("div");summary.className="target";
+summary.textContent="سهمیه فعال سرور: "+data.policy.totalMinutes+" دقیقه · اتصال اول: "+data.policy.firstSessionMinutes+" دقیقه · اتصال دوم: "+data.policy.secondSessionMinutes+" دقیقه · تعداد دستگاه‌ها: "+devices.length;
+list.appendChild(summary);
+if(!devices.length){var empty=document.createElement("div");empty.className="hint";empty.textContent="هنوز دستگاهی ثبت نشده است.";list.appendChild(empty);}
+devices.forEach(function(d){
+var card=document.createElement("div");card.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;margin:8px 0;background:#191a1d;border:1px solid #303238;border-radius:12px";
+var info=document.createElement("div");info.style.cssText="min-width:220px;flex:1";
+var title=document.createElement("b");title.dir="ltr";title.textContent=d.device_id;info.appendChild(title);
+var detail=document.createElement("div");detail.className="hint";detail.style.margin="4px 0 0";
+detail.textContent=(d.disabled?"مسدود":"فعال")+" · "+(d.active?"در حال اتصال":"قطع")+" · مصرف امروز: "+formatMinutes(d.used_ms)+" · باقی‌مانده: "+formatMinutes(d.remaining_ms)+" · اتصال‌ها: "+(d.session_count||0)+" · آخرین فعالیت: "+formatDate(d.last_seen_at);
+info.appendChild(detail);
+var action=document.createElement("button");action.className=d.disabled?"secondary":"";
+action.textContent=d.disabled?"رفع مسدودی":"مسدودکردن";
+action.onclick=async function(){action.disabled=true;try{var x=await fetch(API_BASE+"/admin/device",{method:"POST",headers:{"Authorization":"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({deviceId:d.device_id,disabled:!d.disabled})});var result=await x.json().catch(function(){return {}});if(!x.ok)throw Error(result.error||"تغییر وضعیت دستگاه انجام نشد");await refreshDevices();}catch(e){status("deviceStatus",e.message,"bad");action.disabled=false;}};
+card.appendChild(info);card.appendChild(action);list.appendChild(card);
+});
+status("deviceStatus","اطلاعات دستگاه‌ها از سرور دریافت شد.","good");
+}catch(e){status("deviceStatus",e.message,"bad");}
+}
 el("connect").onclick=async function(){
 var b=el("connect");token=el("token").value.trim();
 if(!token){status("loginStatus","توکن را وارد کن.","bad");return}
 b.disabled=true;b.textContent="در حال بررسی...";
 status("loginStatus","در حال بررسی توکن و فایل اختصاصی نسخه ۲.۴.۵...");
-try{await load();el("login").classList.add("hidden");el("dashboard").classList.remove("hidden");el("token").value=""}
+try{await load();el("login").classList.add("hidden");el("dashboard").classList.remove("hidden");el("token").value="";await refreshDevices()}
 catch(e){token="";status("loginStatus",e.message,"bad")}
 finally{b.disabled=false;b.textContent="اتصال به پنل"}
 };
@@ -196,7 +231,8 @@ sha=j.content&&j.content.sha?j.content.sha:sha;fill(next);status("saveStatus","�
 }catch(e){status("saveStatus",e.message,"bad")}
 finally{b.disabled=false}
 };
-el("refresh").onclick=function(){load().catch(function(e){status("saveStatus",e.message,"bad")})};
+el("refresh").onclick=function(){load().then(refreshDevices).catch(function(e){status("saveStatus",e.message,"bad")})};
+el("refreshDevices").onclick=refreshDevices;
 el("logout").onclick=function(){token="";sha="";policy={};el("dashboard").classList.add("hidden");el("login").classList.remove("hidden");status("loginStatus","از پنل خارج شدی.","good");};
 ["freeQuotaTotalMinutes","freeQuotaFirstSessionMinutes"].forEach(function(k){el(k).oninput=preview});
 })();
