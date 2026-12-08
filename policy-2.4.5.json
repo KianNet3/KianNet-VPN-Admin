@@ -1,7 +1,7 @@
 {
   "targetVersionName": "2.4.5",
   "targetVersionCode": 766,
-  "enabled": true,
+  "enabled": false,
   "maintenance": false,
   "blocked": false,
   "minVersionCode": 766,
@@ -20,5 +20,5 @@
   "announcementTitle": "",
   "announcementText": "",
   "announcementUpdatedAt": "",
-  "updatedAt": "2026-12-08T07:16:36.831Z"
+  "updatedAt": "2026-12-08T07:16:58.072Z"
 }
