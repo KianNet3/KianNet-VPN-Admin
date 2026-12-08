@@ -2,12 +2,12 @@
   "targetVersionName": "2.4.5",
   "targetVersionCode": 766,
   "enabled": true,
-  "maintenance": false,
+  "maintenance": true,
   "blocked": false,
   "minVersionCode": 766,
   "latestVersionName": "2.4.5",
   "updateUrl": "",
-  "message": "در حال حاضر سرویس فعال است.",
+  "message": "درحال تست پنل مدیریت کیان‌نت",
   "freeQuotaEnabled": true,
   "freeQuotaTotalMinutes": 70,
   "freeQuotaFirstSessionMinutes": 40,
@@ -20,5 +20,5 @@
   "announcementTitle": "",
   "announcementText": "",
   "announcementUpdatedAt": "",
-  "updatedAt": "2026-12-07T21:24:30.365Z"
+  "updatedAt": "2026-12-08T07:10:07.774Z"
 }
