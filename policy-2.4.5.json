@@ -14,11 +14,11 @@
   "freeConfigRefreshMinutes": 30,
   "adEnabled": true,
   "adText": "🚀 با کیان‌نت اینترنت سریع و پایدار رو تجربه کن!\nبرای خرید و دریافت تست رایگان وارد کانال کیان‌نت شو👇",
-  "adImageUrl": "https://raw.githubusercontent.com/KianNet3/KianNet-VPN-Admin/main/kiannet-ad.svg",
+  "adImageUrl": "",
   "adDurationSeconds": 5,
   "announcementEnabled": false,
   "announcementTitle": "",
   "announcementText": "",
   "announcementUpdatedAt": "",
-  "updatedAt": "2026-12-08T10:38:34.308Z"
+  "updatedAt": "2026-12-08T10:39:47.656Z"
 }
