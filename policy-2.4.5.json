@@ -13,12 +13,12 @@
   "freeQuotaFirstSessionMinutes": 40,
   "freeConfigRefreshMinutes": 30,
   "adEnabled": true,
-  "adText": "با کیان‌نت مطمئن وصل شو",
+  "adText": "🟠 تبلیغ کیان‌نت\n\nبا کیان‌نت وصل شو! 🚀\n\nاتصالی سریع و پایدار، سرورهای متنوع و پشتیبانی ۲۴ ساعته.\n\nبرای شروع، همین حالا وارد کیان‌نت شو.\n\n✨ کیفیت، اولویت ماست.",
   "adImageUrl": "https://raw.githubusercontent.com/KianNet3/KianNet-VPN-Admin/main/kiannet-ad.svg",
-  "adDurationSeconds": 8,
+  "adDurationSeconds": 5,
   "announcementEnabled": false,
   "announcementTitle": "",
   "announcementText": "",
   "announcementUpdatedAt": "",
-  "updatedAt": "2026-12-08T10:32:54.980Z"
+  "updatedAt": "2026-12-08T10:34:35.249Z"
 }
