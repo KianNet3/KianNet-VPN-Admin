@@ -9,9 +9,9 @@
   "updateUrl": "",
   "message": "کیان‌نت فعال است و آماده اتصال می‌باشد",
   "freeQuotaEnabled": true,
-  "freeQuotaTotalMinutes": 10,
-  "freeQuotaFirstSessionMinutes": 5,
-  "freeConfigRefreshMinutes": 5,
+  "freeQuotaTotalMinutes": 70,
+  "freeQuotaFirstSessionMinutes": 40,
+  "freeConfigRefreshMinutes": 30,
   "adEnabled": true,
   "adText": "با کیان‌نت اینترنت سریع و پایدار رو تجربه کن!\nبرای خرید و دریافت تست رایگان وارد کانال کیان‌نت شو👇",
   "adImageUrl": "",
@@ -20,5 +20,5 @@
   "announcementTitle": "",
   "announcementText": "",
   "announcementUpdatedAt": "",
-  "updatedAt": "2026-12-08T10:51:44.438Z"
+  "updatedAt": "2026-12-08T11:32:24.294Z"
 }
