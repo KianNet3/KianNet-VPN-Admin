@@ -1,13 +1,13 @@
 {
   "targetVersionName": "2.4.5",
   "targetVersionCode": 766,
-  "enabled": false,
-  "maintenance": true,
-  "blocked": true,
+  "enabled": true,
+  "maintenance": false,
+  "blocked": false,
   "minVersionCode": 766,
   "latestVersionName": "2.4.5",
   "updateUrl": "https://t.me/kian_Net1",
-  "message": "برنامه کیان‌نت موقتاً غیرفعال شده است. لطفاً اطلاعیه‌های کانال کیان‌نت را دنبال کنید: https://t.me/kian_Net1",
+  "message": "این نسخه قدیمی است. برای ادامه استفاده، کیان‌نت را به نسخه ۲.۴.۵ به‌روزرسانی کنید.",
   "freeQuotaEnabled": true,
   "freeQuotaTotalMinutes": 70,
   "freeQuotaFirstSessionMinutes": 40,
@@ -20,5 +20,5 @@
   "announcementTitle": "",
   "announcementText": "",
   "announcementUpdatedAt": "",
-  "updatedAt": "2026-12-08T12:35:00.000Z"
+  "updatedAt": "2026-12-08T12:45:42.839Z"
 }
