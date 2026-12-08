@@ -14,11 +14,11 @@
   "freeConfigRefreshMinutes": 30,
   "adEnabled": true,
   "adText": "با کیان‌نت مطمئن وصل شو",
-  "adImageUrl": "",
+  "adImageUrl": "https://raw.githubusercontent.com/KianNet3/KianNet-VPN-Admin/main/kiannet-ad.svg",
   "adDurationSeconds": 8,
   "announcementEnabled": false,
   "announcementTitle": "",
   "announcementText": "",
   "announcementUpdatedAt": "",
-  "updatedAt": "2026-12-08T09:28:20.095Z"
+  "updatedAt": "2026-12-08T10:32:18.029Z"
 }
