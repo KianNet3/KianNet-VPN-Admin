@@ -9,16 +9,16 @@
   "updateUrl": "",
   "message": "",
   "freeQuotaEnabled": true,
-  "freeQuotaTotalMinutes": 75,
-  "freeQuotaFirstSessionMinutes": 70,
-  "freeConfigRefreshMinutes": 5,
+  "freeQuotaTotalMinutes": 70,
+  "freeQuotaFirstSessionMinutes": 40,
+  "freeConfigRefreshMinutes": 30,
   "adEnabled": true,
   "adText": "با کیان‌نت اینترنت سریع و پایدار رو تجربه کن!\nبرای خرید و دریافت تست رایگان وارد کانال کیان‌نت شو👇",
   "adImageUrl": "",
-  "adDurationSeconds": 5,
+  "adDurationSeconds": 8,
   "announcementEnabled": false,
   "announcementTitle": "",
   "announcementText": "",
   "announcementUpdatedAt": "",
-  "updatedAt": "2026-12-09T08:59:03.966Z"
+  "updatedAt": "2026-12-09T11:54:26.772Z"
 }
