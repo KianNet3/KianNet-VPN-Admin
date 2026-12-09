@@ -14,11 +14,11 @@
   "freeConfigRefreshMinutes": 30,
   "adEnabled": true,
   "adText": "",
-  "adImageUrl": "",
+  "adImageUrl": "https://raw.githubusercontent.com/KianNet3/KianNet-VPN-Admin/main/ads/kiannet-ad-1796818560429.png?v=1796818566034",
   "adDurationSeconds": 8,
   "announcementEnabled": false,
   "announcementTitle": "",
   "announcementText": "",
   "announcementUpdatedAt": "",
-  "updatedAt": "2026-12-09T12:15:50.623Z"
+  "updatedAt": "2026-12-09T12:16:12.817Z"
 }
