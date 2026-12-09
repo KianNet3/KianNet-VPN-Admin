@@ -9,9 +9,9 @@
   "updateUrl": "",
   "message": "",
   "freeQuotaEnabled": true,
-  "freeQuotaTotalMinutes": 70,
-  "freeQuotaFirstSessionMinutes": 40,
-  "freeConfigRefreshMinutes": 30,
+  "freeQuotaTotalMinutes": 75,
+  "freeQuotaFirstSessionMinutes": 70,
+  "freeConfigRefreshMinutes": 5,
   "adEnabled": true,
   "adText": "با کیان‌نت اینترنت سریع و پایدار رو تجربه کن!\nبرای خرید و دریافت تست رایگان وارد کانال کیان‌نت شو👇",
   "adImageUrl": "",
@@ -20,5 +20,5 @@
   "announcementTitle": "",
   "announcementText": "",
   "announcementUpdatedAt": "",
-  "updatedAt": "2026-12-09T08:29:02.545Z"
+  "updatedAt": "2026-12-09T08:58:44.226Z"
 }
