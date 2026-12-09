@@ -4,7 +4,7 @@
   "enabled": true,
   "maintenance": false,
   "blocked": false,
-  "minVersionCode": 766,
+  "minVersionCode": 1,
   "latestVersionName": "2.4.5",
   "updateUrl": "",
   "message": "",
@@ -20,5 +20,5 @@
   "announcementTitle": "",
   "announcementText": "",
   "announcementUpdatedAt": "",
-  "updatedAt": "2026-12-08T17:28:27.500Z"
+  "updatedAt": "2026-12-09T08:29:02.545Z"
 }
