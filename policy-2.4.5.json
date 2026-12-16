@@ -12,7 +12,7 @@
   "freeQuotaTotalMinutes": 100,
   "freeQuotaFirstSessionMinutes": 50,
   "freeConfigRefreshMinutes": 50,
-  "adEnabled": false,
+  "adEnabled": true,
   "adText": "🌐 کانفیگ اختصاصی🔒 آی‌پی ثابت🎯 تست رایگان قبل از خرید💬 پشتیبانی ۲۴ ساعته\n🛒 برای خرید و دریافت خدمات، وارد کانال کیان‌نت شو 👇👇",
   "adImageUrl": "",
   "adDurationSeconds": 8,
@@ -20,5 +20,5 @@
   "announcementTitle": "",
   "announcementText": "",
   "announcementUpdatedAt": "",
-  "updatedAt": "2026-12-16T08:12:05.890Z"
+  "updatedAt": "2026-12-16T11:52:55.234Z"
 }
