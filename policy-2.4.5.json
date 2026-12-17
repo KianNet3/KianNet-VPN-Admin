@@ -2,7 +2,7 @@
   "targetVersionName": "2.4.5",
   "targetVersionCode": 766,
   "enabled": true,
-  "maintenance": true,
+  "maintenance": false,
   "blocked": false,
   "minVersionCode": 766,
   "latestVersionName": "2.4.6",
@@ -12,13 +12,13 @@
   "freeQuotaTotalMinutes": 100,
   "freeQuotaFirstSessionMinutes": 50,
   "freeConfigRefreshMinutes": 50,
-  "adEnabled": false,
+  "adEnabled": true,
   "adText": "🌐 کانفیگ اختصاصی🔒 آی‌پی ثابت🎯 تست رایگان قبل از خرید💬 پشتیبانی ۲۴ ساعته\n🛒 برای خرید و دریافت خدمات، وارد کانال کیان‌نت شو 👇👇",
   "adImageUrl": "",
   "adDurationSeconds": 8,
-  "announcementEnabled": true,
+  "announcementEnabled": false,
   "announcementTitle": "بروزرسانی",
   "announcementText": "نسخه جدید کیان‌نت وی پی ان اماده هستش میتوانید وارد کانال اطلاع‌رسانی کیان‌نت شوید و برنامه جدید رو دانلود کنید👇👇",
   "announcementUpdatedAt": "2026-12-17T12:28:34.805Z",
-  "updatedAt": "2026-12-17T12:28:34.805Z"
+  "updatedAt": "2026-12-17T15:09:15.240Z"
 }
