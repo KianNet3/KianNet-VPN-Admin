@@ -2,9 +2,9 @@
   "targetVersionName": "2.4.5",
   "targetVersionCode": 766,
   "enabled": true,
-  "maintenance": false,
+  "maintenance": true,
   "blocked": false,
-  "minVersionCode": 1,
+  "minVersionCode": 766,
   "latestVersionName": "2.4.6",
   "updateUrl": "https://kiannet3.github.io/KianNet-Website/",
   "message": "",
@@ -19,6 +19,6 @@
   "announcementEnabled": true,
   "announcementTitle": "بروزرسانی",
   "announcementText": "حتما نسخه جدید رو دانلود کنید \n70 دقیقه رایگان به 85 دقیقه تغیر کرده",
-  "announcementUpdatedAt": "2026-12-17T12:15:52.168Z",
-  "updatedAt": "2026-12-17T12:15:52.168Z"
+  "announcementUpdatedAt": "2026-12-17T12:22:20.625Z",
+  "updatedAt": "2026-12-17T12:22:20.625Z"
 }
