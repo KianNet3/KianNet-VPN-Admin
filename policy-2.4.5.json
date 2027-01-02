@@ -9,9 +9,9 @@
   "updateUrl": "",
   "message": "",
   "freeQuotaEnabled": true,
-  "freeQuotaTotalMinutes": 150,
-  "freeQuotaFirstSessionMinutes": 75,
-  "freeConfigRefreshMinutes": 75,
+  "freeQuotaTotalMinutes": 15,
+  "freeQuotaFirstSessionMinutes": 8,
+  "freeConfigRefreshMinutes": 7,
   "adEnabled": true,
   "adText": "👨🏻‍💻 مهندس کیان | KianNet\n🚀 برای خرید کانفیگ پرسرعت کیان‌ نت از طریق کانال زیر اقدام کنید.\n⚡ سرعت بالا | اتصال پایدار | کیفیت عالی",
   "adImageUrl": "",
@@ -20,5 +20,5 @@
   "announcementTitle": "",
   "announcementText": "",
   "announcementUpdatedAt": "2026-12-17T12:28:34.805Z",
-  "updatedAt": "2026-12-29T07:43:56.890Z"
+  "updatedAt": "2027-01-02T00:46:52.671Z"
 }
